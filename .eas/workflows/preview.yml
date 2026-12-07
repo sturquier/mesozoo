@@ -1,0 +1,43 @@
+# Preview : chaque push sur main arrive sur l'app installée.
+# - natif inchangé (même fingerprint qu'un build existant) → update OTA sur le channel "preview"
+# - natif modifié → nouveau build preview (APK à réinstaller)
+
+name: Preview
+on:
+  push:
+    branches:
+      - main
+jobs:
+  fingerprint:
+    name: Fingerprint
+    type: fingerprint
+    environment: preview
+  get_android_build:
+    name: Check for existing android build
+    needs:
+      - fingerprint
+    type: get-build
+    params:
+      fingerprint_hash: ${{ needs.fingerprint.outputs.android_fingerprint_hash }}
+      profile: preview
+      platform: android
+      wait_for_in_progress: true
+  build_android:
+    name: Build Android
+    needs:
+      - get_android_build
+    if: ${{ !needs.get_android_build.outputs.build_id }}
+    type: build
+    params:
+      platform: android
+      profile: preview
+  publish_android_update:
+    name: Publish Android update
+    needs:
+      - get_android_build
+    if: ${{ needs.get_android_build.outputs.build_id }}
+    type: update
+    environment: preview
+    params:
+      channel: preview
+      platform: android
