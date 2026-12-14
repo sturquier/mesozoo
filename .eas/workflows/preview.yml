@@ -1,6 +1,14 @@
-# Preview : chaque push sur main arrive sur l'app installée.
-# - natif inchangé (même fingerprint qu'un build existant) → update OTA sur le channel "preview"
-# - natif modifié → nouveau build preview (APK à réinstaller)
+# Preview workflow
+#
+# Ships every push on main to the Android app installed on the phone.
+#
+#   push main
+#     └─ fingerprint            hash of everything native (deps, app.json, plugins)
+#         └─ get_android_build  is there already a preview build with this hash?
+#             ├─ no  → build_android           new APK, to download and reinstall
+#             └─ yes → publish_android_update  OTA update, picked up on next app launch
+#
+# Docs: https://docs.expo.dev/eas/workflows/syntax/
 
 name: Preview
 on:

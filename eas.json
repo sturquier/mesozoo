@@ -4,15 +4,19 @@
     "appVersionSource": "remote"
   },
   "build": {
-    "development": {
-      "channel": "development",
-      "developmentClient": true,
+    "base": {
+      "node": "24.23.0",
       "distribution": "internal"
     },
+    "development": {
+      "extends": "base",
+      "channel": "development",
+      "developmentClient": true
+    },
     "preview": {
-      "autoIncrement": true,
+      "extends": "base",
       "channel": "preview",
-      "distribution": "internal"
+      "autoIncrement": true
     }
   }
 }
