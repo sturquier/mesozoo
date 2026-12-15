@@ -1,4 +1,5 @@
 // https://docs.expo.dev/guides/using-eslint/
+const stylistic = require('@stylistic/eslint-plugin');
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const prettierConfig = require('eslint-config-prettier/flat');
@@ -128,6 +129,20 @@ module.exports = defineConfig([
     rules: { 'no-restricted-imports': ['error', { paths: [] }] },
   },
   prettierConfig,
+  {
+    // Blank lines between steps, which Prettier never adds: before a return, after declarations
+    // and after blocks. From ESLint Stylistic: ESLint core deprecated its formatting rules.
+    plugins: { '@stylistic': stylistic },
+    rules: {
+      '@stylistic/padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: '*', next: 'return' },
+        { blankLine: 'always', prev: ['const', 'let'], next: '*' },
+        { blankLine: 'any', prev: ['const', 'let'], next: ['const', 'let'] },
+        { blankLine: 'always', prev: 'block-like', next: '*' },
+      ],
+    },
+  },
   {
     ignores: ['dist/*', '.expo/*', 'expo-env.d.ts'],
   },

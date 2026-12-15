@@ -42,5 +42,6 @@ type FontFace = Pick<(typeof typography)[TypographyVariant], 'fontFamily' | 'fon
 /** Font family and weight of a variant, for native surfaces styled outside `Text` (tabs…). */
 export function fontFace(variant: TypographyVariant): FontFace {
   const { fontFamily, fontWeight } = typography[variant];
+
   return { fontFamily, fontWeight };
 }
