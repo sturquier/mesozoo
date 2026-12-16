@@ -1,0 +1,39 @@
+{
+  "common": {
+    "rangeMa": "{from, number} – {to, number} Ma",
+    "loadError": "Impossible de charger les données.",
+    "retry": "Réessayer"
+  },
+  "tabs": {
+    "dinodex": "Dinodex",
+    "timeline": "Frise"
+  },
+  "dinodex": {
+    "title": "Dinodex",
+    "count": "{count, plural, one {# genre du Mésozoïque} other {# genres du Mésozoïque}}",
+    "empty": "Aucun genre."
+  },
+  "timeline": {
+    "title": "Frise",
+    "subtitle": "Nombre de genres par époque de première apparition"
+  },
+  "taxon": {
+    "notFound": "Fiche introuvable",
+    "unknownFamily": "Famille non renseignée",
+    "occurrences": "Occurrences fossiles\u00a0: {value, number}",
+    "credit": "Données\u00a0: Paleobiology Database (CC BY 4.0)"
+  },
+  "epoch": {
+    "label": "{period} {part}",
+    "periods": {
+      "triassic": "Trias",
+      "jurassic": "Jurassique",
+      "cretaceous": "Crétacé"
+    },
+    "parts": {
+      "early": "inférieur",
+      "middle": "moyen",
+      "late": "supérieur"
+    }
+  }
+}
