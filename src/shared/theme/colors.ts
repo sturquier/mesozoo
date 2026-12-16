@@ -17,6 +17,13 @@ export const schemes = {
      * on a near-black background a lighter tint barely shows (tuned by eye on the mockups).
      */
     accentSoft: `${palette.terracotta600}24`,
+    /**
+     * Text on `accent`, not a `TextColor`: it only reads on the accent (5.6:1 here, 7.3:1 in dark).
+     * The background's hue, so no extra white.
+     */
+    onAccent: palette.bone50,
+    /** Press ripple on `accent`. */
+    onAccentSoft: `${palette.bone50}29`,
   },
   dark: {
     background: palette.stone950,
@@ -26,6 +33,8 @@ export const schemes = {
     border: palette.stone800,
     accent: palette.terracotta400,
     accentSoft: `${palette.terracotta400}29`,
+    onAccent: palette.stone950,
+    onAccentSoft: `${palette.stone950}29`,
   },
 } as const;
 
