@@ -1,18 +1,42 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { DarkTheme, DefaultTheme, Slot, ThemeProvider } from 'expo-router';
+import { type ReactElement } from 'react';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { isTimeout } from '@/shared/api';
+import { I18nProvider } from '@/shared/i18n';
+import { useAppTheme } from '@/shared/theme';
 
-SplashScreen.preventAutoHideAsync();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // TanStack's default (3 retries), except after a timeout: that request already waited long
+      // enough, the retry button takes over.
+      retry: (failureCount, error) => failureCount < 3 && !isTimeout(error),
+    },
+  },
+});
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout(): ReactElement {
+  const { scheme, colors } = useAppTheme();
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+
+  const navigationTheme = {
+    ...base,
+    colors: {
+      ...base.colors,
+      background: colors.background,
+      card: colors.background,
+      text: colors.text,
+    },
+  };
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <I18nProvider>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider value={navigationTheme}>
+          <Slot />
+        </ThemeProvider>
+      </QueryClientProvider>
+    </I18nProvider>
   );
 }
