@@ -13,7 +13,7 @@ type TaxonDetailProps = {
   epoch: ReactNode;
 };
 
-/** Content of the taxon screen. The screen around it belongs to the route. */
+/** Content of the taxon screen, without the scroll and padding the route gives it. */
 export function TaxonDetail({ taxon, epoch }: TaxonDetailProps): ReactElement {
   const intl = useIntl();
 

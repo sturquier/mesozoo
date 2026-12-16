@@ -1,8 +1,8 @@
 import { palette } from './palette';
 
 /**
- * Role colors for each color scheme. Every text role (`TextColor`) passes WCAG AA (4.5:1) on both
- * `background` and `surface`.
+ * Role colors per scheme: every text role (`TextColor`) passes WCAG AA (4.5:1) on `background` and
+ * `surface`.
  */
 export const schemes = {
   light: {

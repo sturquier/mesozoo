@@ -1,6 +1,6 @@
 /**
- * PBDB taxon identifier (`orig_no`): stable across name changes, unlike a genus name.
- * Branded: only parseTaxonId produces one, so a raw `Number(param)` does not typecheck as an id.
+ * PBDB taxon identifier (`orig_no`), stable across name changes; branded, so only `parseTaxonId`
+ * makes one.
  */
 export type TaxonId = number & { readonly __brand: 'TaxonId' };
 

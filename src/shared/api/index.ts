@@ -1,6 +1,3 @@
-// Generic PBDB client: the base URL and the response envelope. What each request means belongs to
-// the entity that makes it.
-
 const BASE_URL = 'https://paleobiodb.org/data1.2';
 
 // Android's fetch has no timeout: a request that never answers would never fail, and the loader
@@ -12,7 +9,7 @@ type RawResponse<T> = { records?: T[] };
 
 /**
  * The `records` of a PBDB response; throws on an HTTP error, a malformed body or after
- * `TIMEOUT_MS`. `signal` cancels the request early (TanStack Query's, on unmount).
+ * `TIMEOUT_MS`.
  */
 export async function getRecords<T>(path: string, signal: AbortSignal): Promise<T[]> {
   const controller = new AbortController();
@@ -48,7 +45,6 @@ export async function getRecords<T>(path: string, signal: AbortSignal): Promise<
   }
 }
 
-/** Whether a request failed because PBDB didn't answer within `TIMEOUT_MS`. */
 export function isTimeout(error: unknown): boolean {
   return error instanceof Error && error.name === TIMEOUT_ERROR;
 }

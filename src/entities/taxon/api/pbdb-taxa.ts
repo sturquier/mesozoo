@@ -5,7 +5,7 @@ import { getRecords } from '@/shared/api';
 
 import { parseTaxonId, type Taxon } from '../model/taxon';
 
-/** Raw `taxa/list` record (vocab=pbdb): numbers may come as strings, fields may be missing. */
+// Raw `taxa/list` record (vocab=pbdb): numbers may come as strings, fields may be missing.
 type RawTaxon = {
   orig_no?: string | number;
   taxon_name?: string;
@@ -17,7 +17,6 @@ type RawTaxon = {
   flags?: string;
 };
 
-/** A finite number from a raw field, or null (missing, empty or not a number). */
 function toNumber(value: string | number | undefined): number | null {
   if (value === undefined || value === '') return null;
   const number = Number(value);

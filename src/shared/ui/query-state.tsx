@@ -14,9 +14,8 @@ type QueryStateProps = {
 };
 
 /**
- * What a screen shows while its first load has no data yet: a spinner, or the error with a retry
- * button, centered in the space left. Inside a list or a ScrollView, that space exists only if the
- * content container grows (`flexGrow: 1`).
+ * A first load without data yet: a spinner, or the error and a retry button, centered in the space
+ * left (in a list or ScrollView, only if its content container has `flexGrow: 1`).
  */
 export function QueryState({ error, onRetry }: QueryStateProps): ReactElement {
   const intl = useIntl();

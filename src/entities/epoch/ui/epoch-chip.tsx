@@ -14,7 +14,7 @@ type EpochChipProps = {
   ma: number;
 };
 
-/** The epoch a date falls in: its color and name. Renders nothing outside the Mesozoic. */
+/** The epoch a date falls in, as its color and name; renders nothing outside the Mesozoic. */
 export function EpochChip({ ma }: EpochChipProps): ReactElement | null {
   const epoch = epochAt(ma);
   const label = useEpochLabel();

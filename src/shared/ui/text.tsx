@@ -8,7 +8,7 @@ type TextProps = RNTextProps & {
   color?: TextColor;
 };
 
-/** Themed text. Use it instead of React Native's `Text`, which ignores the theme. */
+/** Use instead of React Native's `Text`, which ignores the theme. */
 export function Text({
   style,
   variant = 'body',

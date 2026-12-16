@@ -1,6 +1,6 @@
 /**
- * Raw hues, mapped to roles in colors.ts. Some are repeated in the PNGs and app.json: see
- * ARCHITECTURE.md, Delivery, before changing one.
+ * Raw hues, mapped to roles in colors.ts; some are repeated in the PNGs and app.json (see
+ * ARCHITECTURE.md, Delivery).
  */
 export const palette = {
   bone50: '#FBFAF7',

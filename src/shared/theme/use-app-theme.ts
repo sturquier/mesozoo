@@ -2,10 +2,7 @@ import { useColorScheme } from 'react-native';
 
 import { type ColorScheme, schemes } from './colors';
 
-/**
- * Scheme-dependent theme values (colors). Spacing and typography are static: import them
- * directly.
- */
+/** The theme values that depend on the color scheme (colors). */
 export function useAppTheme(): {
   scheme: ColorScheme;
   colors: (typeof schemes)[ColorScheme];

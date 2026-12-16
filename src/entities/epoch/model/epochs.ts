@@ -1,5 +1,5 @@
 type Period = 'triassic' | 'jurassic' | 'cretaceous';
-/** Position of an epoch in its period. Not a geological stage (Maastrichtian…), a finer unit. */
+// Not a geological stage (the Maastrichtian…): stages subdivide epochs.
 type EpochPart = 'early' | 'middle' | 'late';
 
 /** A Mesozoic epoch, e.g. Late Cretaceous: from `startMa` down to `endMa`. */

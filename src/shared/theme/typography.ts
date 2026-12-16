@@ -1,4 +1,4 @@
-/** Embedded by the expo-font plugin: only the faces listed in PRODUCT.md, Fonts, exist. */
+// Embedded by the expo-font plugin: only the faces listed in PRODUCT.md, Fonts, exist.
 const fonts = {
   display: 'Fraunces',
   text: 'Inter',
