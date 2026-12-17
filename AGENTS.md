@@ -38,18 +38,20 @@ Before writing code that touches an Expo, EAS or React Native API:
 
 ```bash
 npx expo install <package>          # ALWAYS instead of npm install: SDK-compatible versions
+npx expo install <package> --dev    # same, as a devDependency (an expo flag: no `--` before it)
 npx expo start                      # dev server (needs the development build on the phone)
 npm run typecheck                   # tsc --noEmit
 npm run lint                        # expo lint
+npm test                            # jest: what is tested and where, ARCHITECTURE.md, Tests
 npm run format                      # prettier
 npx expo-doctor                     # dependency and config diagnosis
 npx expo export --platform android  # bundles as EAS does: Metro resolves imports unlike tsc
 ```
 
-Run typecheck and lint before declaring a task done. Git hooks enforce them: pre-commit runs
-lint-staged, pre-push runs typecheck and lint (the only check before shipping: see ARCHITECTURE.md,
-Delivery). After adding a dependency, also run the export. After any dependency change,
-`npm run lint` may report errors from its stale cache (`npx eslint .` doesn't):
+Run typecheck, lint and tests before declaring a task done. Git hooks enforce them: pre-commit runs
+lint-staged, pre-push runs typecheck, lint and tests (the only check before shipping: see
+ARCHITECTURE.md, Delivery). After adding a dependency, also run the export. After any dependency
+change, `npm run lint` may report errors from its stale cache (`npx eslint .` doesn't):
 `rm -rf .expo/cache/eslint`.
 
 ## Git
@@ -78,6 +80,7 @@ Product decisions (screens, palette, data): [PRODUCT.md](PRODUCT.md). Only secti
   unknown id fails typecheck).
 - File names in kebab-case (`taxon-card.tsx`, `use-taxa.ts`); named exports, except the default
   export a route needs.
+- A pure rule or a PBDB mapping gets its test in the same commit: see ARCHITECTURE.md, Tests.
 - Route params are parsed by the entity's model, never cast (`parseTaxonId`, not `Number`).
 - A route reachable from several tabs is declared in each tab group, not hoisted above the tabs: see
   ARCHITECTURE.md, Navigation.

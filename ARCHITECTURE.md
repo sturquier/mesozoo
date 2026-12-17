@@ -130,12 +130,23 @@ app/(tabs)/(timeline)/_layout.tsx  Stack of the timeline tab
   when a relative date ("il y a 3 jours") first appears. English: an `en.json` chosen in
   `I18nProvider`, plus `expo-localization` (native module).
 
+## Tests
+
+- **What**: the logic, not the UI: `model/` rules, the PBDB mapping, the PBDB client. A pure rule or
+  a mapping gets its test in the same commit. The UI is checked on the phone.
+- **Where**: next to the file it tests, `<name>.test.ts`, in the same segment: the boundaries apply
+  to it. `fetch` is mocked, PBDB is never called.
+- **Setup**: Jest with Expo's `jest-expo` preset (`package.json`). Its types are listed in
+  `tsconfig.json` (`types`): TypeScript 6 includes no `@types` package by default.
+  `transformIgnorePatterns` replaces the preset's list: React Native and Expo packages, plus the
+  ESM-only ones a test reaches through a slice's `index.ts` (`react-intl`, `@formatjs`…).
+
 ## Delivery
 
 Android only. On every push to `main`, the EAS workflow `.eas/workflows/preview.yml` publishes an
 OTA update on the `preview` channel if the native fingerprint has an existing build, else builds a
 new preview APK. Anything native costs a build: dependencies with native code, `app.json`, fonts,
-icons and splash.
+icons and splash; so does a change to `package.json` scripts, which the fingerprint includes.
 
 - **Checks**: none in the workflow, to save CI minutes (60 a month on the free plan); the pre-push
   hook is the only gate (its checks: AGENTS.md, Commands).
