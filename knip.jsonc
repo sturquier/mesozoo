@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  // Imported by nothing: it augments react-intl's types globally.
+  "ignore": ["src/shared/i18n/messages.ts"],
+  // Used by the expo-font plugin in app.json, through file paths knip doesn't read.
+  "ignoreDependencies": ["@expo-google-fonts/fraunces", "@expo-google-fonts/inter"],
+}

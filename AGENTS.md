@@ -42,14 +42,15 @@ npx expo install <package> --dev    # same, as a devDependency (an expo flag: no
 npx expo start                      # dev server (needs the development build on the phone)
 npm run typecheck                   # tsc --noEmit
 npm run lint                        # expo lint
+npm run knip                        # unused files, exports and dependencies (config: knip.jsonc)
 npm test                            # jest: what is tested and where, ARCHITECTURE.md, Tests
 npm run format                      # prettier
 npx expo-doctor                     # dependency and config diagnosis
 npx expo export --platform android  # bundles as EAS does: Metro resolves imports unlike tsc
 ```
 
-Run typecheck, lint and tests before declaring a task done. Git hooks enforce them: pre-commit runs
-lint-staged, pre-push runs typecheck, lint and tests (the only check before shipping: see
+Run typecheck, lint, knip and tests before declaring a task done. Git hooks enforce them: pre-commit
+runs lint-staged, pre-push runs typecheck, lint, knip and tests (the only check before shipping: see
 ARCHITECTURE.md, Delivery). After adding a dependency, also run the export. After any dependency
 change, `npm run lint` may report errors from its stale cache (`npx eslint .` doesn't):
 `rm -rf .expo/cache/eslint`.
