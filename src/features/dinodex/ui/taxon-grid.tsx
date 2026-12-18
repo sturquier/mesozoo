@@ -2,11 +2,12 @@ import { type ReactElement, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { EpochChip } from '@/entities/epoch';
+import { EpochChip, type Period } from '@/entities/epoch';
 import { type Taxon, TaxonCard, type TaxonId, useTaxa } from '@/entities/taxon';
 import { spacing } from '@/shared/theme';
 import { QueryState, SearchField, Text } from '@/shared/ui';
 
+import { PeriodFilter } from './period-filter';
 import { filterTaxa } from '../model/filter-taxa';
 
 type TaxonGridProps = {
@@ -18,10 +19,12 @@ export function TaxonGrid({ onSelect }: TaxonGridProps): ReactElement {
   const intl = useIntl();
   const { data: taxa, error, refetch } = useTaxa();
   const [query, setQuery] = useState('');
-  const list = taxa ? filterTaxa(taxa, query) : [];
+  const [period, setPeriod] = useState<Period | null>(null);
+  const list = taxa ? filterTaxa(taxa, { query, period }) : [];
   // An odd count gets an empty cell, so the last card keeps half the row.
   const cells: readonly (Taxon | null)[] = list.length % 2 === 0 ? list : [...list, null];
   const searching = query.trim() !== '';
+  const filtering = searching || period !== null;
 
   return (
     <FlatList
@@ -36,7 +39,7 @@ export function TaxonGrid({ onSelect }: TaxonGridProps): ReactElement {
             <Text variant="title">{intl.formatMessage({ id: 'dinodex.title' })}</Text>
             {taxa && (
               <Text color="textMuted">
-                {searching
+                {filtering
                   ? intl.formatMessage(
                       { id: 'dinodex.filteredCount' },
                       { count: list.length, total: taxa.length },
@@ -50,19 +53,22 @@ export function TaxonGrid({ onSelect }: TaxonGridProps): ReactElement {
             onChangeText={setQuery}
             placeholder={intl.formatMessage({ id: 'dinodex.search' })}
           />
+          <PeriodFilter value={period} onChange={setPeriod} />
         </View>
       }
       ListEmptyComponent={
         !taxa ? (
           <QueryState error={error} onRetry={() => refetch()} />
-        ) : searching ? (
+        ) : filtering ? (
           <View style={styles.center}>
             <Text variant="heading" style={styles.centered}>
-              {intl.formatMessage({ id: 'dinodex.noMatch' }, { query: query.trim() })}
+              {intl.formatMessage({ id: 'dinodex.noMatch' })}
             </Text>
-            <Text color="textMuted" style={styles.centered}>
-              {intl.formatMessage({ id: 'dinodex.noMatchHint' })}
-            </Text>
+            {searching && (
+              <Text color="textMuted" style={styles.centered}>
+                {intl.formatMessage({ id: 'dinodex.noMatchHint' })}
+              </Text>
+            )}
           </View>
         ) : undefined
       }

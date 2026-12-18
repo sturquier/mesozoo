@@ -71,10 +71,18 @@ otherwise fake it (slanted or approximated).
 
 On the live PBDB data (see Data):
 
-- **Dinodex**: genera count, search field, then a 2-column grid of cards in alphabetical order
-  (name, family, range, epoch). The search looks for a part of the scientific name, case and accents
-  ignored ("tricératops" finds _Triceratops_), with a button to clear it; while searching the count
-  reads "53 genres sur 1 572", and no match shows what the search covers.
+- **Dinodex**: genera count, search field, period chips ("Tous", Trias, Jurassique, Crétacé, each
+  with its official color; they scroll sideways on a narrow screen), then a 2-column grid of cards
+  in alphabetical order (name, family, range, epoch). The search looks for a part of the scientific
+  name, case and accents ignored ("tricératops" finds _Triceratops_), with a button to clear it;
+  with a search or a period the count reads "53 genres sur 1 572", and no match reads "Aucun genre
+  pour ces critères", plus what the search covers when a text is typed.
+- **Period filter** (Dinodex): a genus belongs to the period it first appears in, as the timeline
+  counts and the card's epoch shows (the Jurassic: 302 genera). Rejected: by overlap (alive at some
+  point in it, 312), which answers the question better but multiplies PBDB's too wide ranges:
+  _Allosaurus_ (161.5–137 Ma) or _Archaeopteryx_ would also be Cretaceous. First appearance errs
+  less often, and by one period at most (_Iguanodon_, from 154.8 Ma, is Jurassic). Reopened if the
+  ranges ever come from another source.
 - **Taxon screen**: name, family, range, epoch, occurrences, PBDB credit.
 - **Timeline**: one row per epoch, oldest first, with its official color, range and genera count.
 
@@ -100,14 +108,14 @@ Android's ripple, drawn in the design canvas ("V1 · Réactions au toucher"):
 
 - it stays inside the touched element's shape (a card's rounded corners, a whole list row, a pill);
 - on the background or a surface it is the accent at low opacity (`accentSoft`); on a filled element
-  (the accent button, a selected period chip) it is the background color at 16% (`onAccentSoft`),
-  since the accent would not show on it;
+  (the accent button, a selected period chip in the text color) it is the background color at 16%
+  (`onAccentSoft`), since the accent would not show on it;
 - an icon alone (the search field's clear button) gets a 40 dp circle around the icon, inside a 48
   dp touch target;
 - the tab bar and the header are native: Android draws their feedback, only the active tab's
   indicator is ours.
 
-Built for the card, the button and the search field; period chips and list rows follow it when they
+Built for the card, the button, the search field and the period chips; list rows follow it when they
 are built.
 
 ## Motion — validated
@@ -131,7 +139,8 @@ cards). Haptics wait for the dig game (V2): `expo-haptics` is a native module, s
   gzipped), ~0.9 s, 1,572 genera.
 - **Epochs**: constants in the code, copied in Dec. 2026 from
   `intervals/list.json?scale=1&type=epoch&min_ma=66&max_ma=252`: the 8 Mesozoic epochs and their
-  official colors, with the same boundaries as the genera's ages. Re-run the request to check them.
+  official colors, with the same boundaries as the genera's ages; the 3 periods and their colors
+  likewise, with `type=period`. Re-run the requests to check them.
 - **Taxon screen**: read from the genera list, no request of its own (`taxa/single` only if more
   fields are needed).
 - **Failures**: a request without an answer gives up after 10 s and shows the retry button at once;
@@ -150,8 +159,6 @@ Measured in Dec. 2026 while drawing the mockups; each one weighs on a screen not
   drawings for 1,572 genera, often a parent clade's (_Brachiosaurus_ and _Abydosaurus_ share one),
   and they are 64 × 64 px PNGs: blurry when shown larger. Weighs on the Dinodex thumbnails and the
   quiz (a fair question needs a genus with its own silhouette).
-- **Period filter** (Dinodex): by period of first appearance, as the timeline counts, the Jurassic
-  has 302 genera; by overlap (alive at some point in it), 312. Not decided.
 - **Description** (taxon screen): PBDB has none. Two versions of the screen are drawn, with and
   without; a source (Wikipedia or other) is not chosen: one more request per taxon and one more
   license to credit.

@@ -1,4 +1,4 @@
-type Period = 'triassic' | 'jurassic' | 'cretaceous';
+export type Period = 'triassic' | 'jurassic' | 'cretaceous';
 // Not a geological stage (the Maastrichtian…): stages subdivide epochs.
 type EpochPart = 'early' | 'middle' | 'late';
 
@@ -25,6 +25,13 @@ export const MESOZOIC_EPOCHS: readonly Epoch[] = [
   { period: 'jurassic', part: 'late', startMa: 161.5, endMa: 143.1, color: '#B3E3EE' },
   { period: 'cretaceous', part: 'early', startMa: 143.1, endMa: 100.5, color: '#8CCD57' },
   { period: 'cretaceous', part: 'late', startMa: 100.5, endMa: 66, color: '#A6D84A' },
+];
+
+/** The Mesozoic periods, oldest first, with their official colors, copied from PBDB as the epochs. */
+export const MESOZOIC_PERIODS: readonly { period: Period; color: string }[] = [
+  { period: 'triassic', color: '#812B92' },
+  { period: 'jurassic', color: '#34B2C9' },
+  { period: 'cretaceous', color: '#7FC64E' },
 ];
 
 /** The Mesozoic epoch containing a date (Ma), or null outside the Mesozoic. */

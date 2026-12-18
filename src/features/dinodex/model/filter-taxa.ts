@@ -1,4 +1,12 @@
+import { epochAt, type Period } from '@/entities/epoch';
 import { type Taxon } from '@/entities/taxon';
+
+type TaxonFilter = {
+  /** Part of a genus name, case and accents ignored. */
+  query: string;
+  /** The period a genus first appears in (PRODUCT.md, Period filter), or null for all. */
+  period: Period | null;
+};
 
 // NFD splits a letter from its accent (é becomes e + U+0301), so the accents can be dropped.
 function fold(text: string): string {
@@ -8,11 +16,16 @@ function fold(text: string): string {
     .toLowerCase();
 }
 
-/** The genera whose name holds `query`, case and accents ignored, in their original order. */
-export function filterTaxa(taxa: readonly Taxon[], query: string): readonly Taxon[] {
-  const folded = fold(query.trim());
+/** The genera matching a filter, in their original order. */
+export function filterTaxa(taxa: readonly Taxon[], filter: TaxonFilter): readonly Taxon[] {
+  const query = fold(filter.query.trim());
+  const { period } = filter;
 
-  if (folded === '') return taxa;
+  if (query === '' && period === null) return taxa;
 
-  return taxa.filter((taxon) => fold(taxon.name).includes(folded));
+  return taxa.filter(
+    (taxon) =>
+      fold(taxon.name).includes(query) &&
+      (period === null || epochAt(taxon.firstAppearanceMa)?.period === period),
+  );
 }

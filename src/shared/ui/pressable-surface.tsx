@@ -9,8 +9,13 @@ type PressableSurfaceProps = {
   style: StyleProp<ViewStyle>;
   /** Layout of the content, inside the shape. */
   contentStyle: StyleProp<ViewStyle>;
-  /** Filled with the accent, on which the ripple takes the background's color. */
+  /**
+   * Filled with a strong color (the accent, the text for a selected chip): the ripple then takes the
+   * background's color.
+   */
   filled?: boolean;
+  /** For a choice among several, read out by TalkBack. */
+  selected?: boolean;
   children: ReactNode;
 };
 
@@ -20,6 +25,7 @@ export function PressableSurface({
   style,
   contentStyle,
   filled = false,
+  selected,
   children,
 }: PressableSurfaceProps): ReactElement {
   const { colors } = useAppTheme();
@@ -30,6 +36,7 @@ export function PressableSurface({
     <View style={[styles.shape, style]}>
       <Pressable
         accessibilityRole="button"
+        accessibilityState={selected === undefined ? undefined : { selected }}
         onPress={onPress}
         android_ripple={{ color: filled ? colors.onAccentSoft : colors.accentSoft }}
         style={contentStyle}>

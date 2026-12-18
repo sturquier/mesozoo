@@ -14,8 +14,9 @@
     "count": "{count, plural, one {# genre du Mésozoïque} other {# genres du Mésozoïque}}",
     "filteredCount": "{count, plural, one {# genre} other {# genres}} sur {total, number}",
     "search": "Rechercher un genre",
-    "noMatch": "Aucun genre pour «\u00a0{query}\u00a0»",
-    "noMatchHint": "La recherche porte sur le nom scientifique, sans tenir compte des accents ni des majuscules."
+    "allPeriods": "Tous",
+    "noMatch": "Aucun genre pour ces critères",
+    "noMatchHint": "La recherche porte sur le nom scientifique."
   },
   "timeline": {
     "title": "Frise",

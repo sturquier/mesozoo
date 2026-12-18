@@ -1,4 +1,4 @@
-import { epochAt, epochKey, MESOZOIC_EPOCHS } from './epochs';
+import { epochAt, epochKey, MESOZOIC_EPOCHS, MESOZOIC_PERIODS } from './epochs';
 
 function keyAt(ma: number): string | null {
   const epoch = epochAt(ma);
@@ -13,6 +13,14 @@ describe('MESOZOIC_EPOCHS', () => {
     MESOZOIC_EPOCHS.slice(1).forEach((epoch, i) => {
       expect(epoch.startMa).toBe(MESOZOIC_EPOCHS[i]?.endMa);
     });
+  });
+});
+
+describe('MESOZOIC_PERIODS', () => {
+  it('lists the periods of the epochs, oldest first', () => {
+    const fromEpochs = [...new Set(MESOZOIC_EPOCHS.map((epoch) => epoch.period))];
+
+    expect(MESOZOIC_PERIODS.map(({ period }) => period)).toEqual(fromEpochs);
   });
 });
 

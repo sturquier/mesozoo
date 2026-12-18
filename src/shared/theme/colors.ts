@@ -22,7 +22,7 @@ export const schemes = {
      * The background's hue, so no extra white.
      */
     onAccent: palette.bone50,
-    /** Press ripple on `accent`. */
+    /** Press ripple on a filled element: `accent`, or `text` for a selected chip. */
     onAccentSoft: `${palette.bone50}29`,
   },
   dark: {

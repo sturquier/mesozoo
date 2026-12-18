@@ -1,13 +1,11 @@
 import { type ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { radius, spacing } from '@/shared/theme';
-import { Text } from '@/shared/ui';
+import { spacing } from '@/shared/theme';
+import { Swatch, Text } from '@/shared/ui';
 
 import { useEpochLabel } from './use-epoch-label';
 import { epochAt } from '../model/epochs';
-
-const SWATCH_SIZE = 10;
 
 type EpochChipProps = {
   /** A date in millions of years ago. */
@@ -23,7 +21,7 @@ export function EpochChip({ ma }: EpochChipProps): ReactElement | null {
 
   return (
     <View style={styles.row}>
-      <View style={[styles.swatch, { backgroundColor: epoch.color }]} />
+      <Swatch color={epoch.color} />
       <Text variant="caption" color="textMuted">
         {label(epoch)}
       </Text>
@@ -33,5 +31,4 @@ export function EpochChip({ ma }: EpochChipProps): ReactElement | null {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  swatch: { width: SWATCH_SIZE, height: SWATCH_SIZE, borderRadius: radius.xs },
 });
