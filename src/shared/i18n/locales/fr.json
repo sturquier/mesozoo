@@ -2,7 +2,8 @@
   "common": {
     "rangeMa": "{from, number} – {to, number} Ma",
     "loadError": "Impossible de charger les données.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "clear": "Effacer"
   },
   "tabs": {
     "dinodex": "Dinodex",
@@ -11,7 +12,10 @@
   "dinodex": {
     "title": "Dinodex",
     "count": "{count, plural, one {# genre du Mésozoïque} other {# genres du Mésozoïque}}",
-    "empty": "Aucun genre."
+    "filteredCount": "{count, plural, one {# genre} other {# genres}} sur {total, number}",
+    "search": "Rechercher un genre",
+    "noMatch": "Aucun genre pour «\u00a0{query}\u00a0»",
+    "noMatchHint": "La recherche porte sur le nom scientifique, sans tenir compte des accents ni des majuscules."
   },
   "timeline": {
     "title": "Frise",

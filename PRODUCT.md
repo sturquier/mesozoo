@@ -4,9 +4,10 @@ What Mesozoo does and how it looks: screens, design decisions, data findings. Mo
 [ARCHITECTURE.md](ARCHITECTURE.md). Each section says whether it is **implemented**, **validated**
 (decided, not built yet) or **planned** (research notes, not decided).
 
-Mockups (V0 as built, V1 screens and states, V2, V3 ideas; archived: palettes, icons and rejected
-lighter color variants): the [design canvas](https://claude.ai/artifact/38mB4NqjG56DxHb1q28Q8V),
-private to its owner. This file wins when they disagree.
+Mockups (V0 as built, V1 screens, states and touch feedback, V2, V3 ideas; archived: palettes, icons
+and rejected lighter color variants): the
+[design canvas](https://claude.ai/artifact/38mB4NqjG56DxHb1q28Q8V), private to its owner. This file
+wins when they disagree.
 
 ## In one paragraph
 
@@ -39,7 +40,7 @@ entry in `app.json`, a native change):
 
 | Face                | Used for                                              |
 | ------------------- | ----------------------------------------------------- |
-| Fraunces 600        | screen titles                                         |
+| Fraunces 600        | screen titles, empty-state headings                   |
 | Fraunces 600 italic | genus names: on cards and as the taxon screen's title |
 | Inter 400           | body text, captions, ranges, inactive tab labels      |
 | Inter 600           | labels, buttons, counts, the active tab label         |
@@ -70,8 +71,10 @@ otherwise fake it (slanted or approximated).
 
 On the live PBDB data (see Data):
 
-- **Dinodex**: genera count, then a 2-column grid of cards in alphabetical order (name, family,
-  range, epoch).
+- **Dinodex**: genera count, search field, then a 2-column grid of cards in alphabetical order
+  (name, family, range, epoch). The search looks for a part of the scientific name, case and accents
+  ignored ("tricératops" finds _Triceratops_), with a button to clear it; while searching the count
+  reads "53 genres sur 1 572", and no match shows what the search covers.
 - **Taxon screen**: name, family, range, epoch, occurrences, PBDB credit.
 - **Timeline**: one row per epoch, oldest first, with its official color, range and genera count.
 
@@ -90,6 +93,22 @@ On the live PBDB data (see Data):
   genera.
 - PBDB ranges (first to last appearance) are often wider than textbook ones, e.g. _Stegosaurus_
   161.5–93.9 Ma: they are shown as the API returns them unless decided otherwise.
+
+## Touch feedback — implemented
+
+Android's ripple, drawn in the design canvas ("V1 · Réactions au toucher"):
+
+- it stays inside the touched element's shape (a card's rounded corners, a whole list row, a pill);
+- on the background or a surface it is the accent at low opacity (`accentSoft`); on a filled element
+  (the accent button, a selected period chip) it is the background color at 16% (`onAccentSoft`),
+  since the accent would not show on it;
+- an icon alone (the search field's clear button) gets a 40 dp circle around the icon, inside a 48
+  dp touch target;
+- the tab bar and the header are native: Android draws their feedback, only the active tab's
+  indicator is ours.
+
+Built for the card, the button and the search field; period chips and list rows follow it when they
+are built.
 
 ## Motion — validated
 
@@ -133,8 +152,6 @@ Measured in Dec. 2026 while drawing the mockups; each one weighs on a screen not
   quiz (a fair question needs a genus with its own silhouette).
 - **Period filter** (Dinodex): by period of first appearance, as the timeline counts, the Jurassic
   has 302 genera; by overlap (alive at some point in it), 312. Not decided.
-- **Search** (Dinodex): on the scientific name, ignoring case and accents, so "tricératops" finds
-  _Triceratops_. Not decided.
 - **Description** (taxon screen): PBDB has none. Two versions of the screen are drawn, with and
   without; a source (Wikipedia or other) is not chosen: one more request per taxon and one more
   license to credit.
@@ -167,3 +184,4 @@ Directions, not decisions: each one gets designed and validated before it is bui
   storage (a native module, so a build). Error messages by cause (offline, PBDB down) come with it:
   without knowing the network state, a failure can't tell the phone's connection from PBDB's.
 - **English**: `en.json` and the device language.
+- **Filters modal**: date range, family… once the period chips are not enough.

@@ -99,13 +99,16 @@ app/(tabs)/(timeline)/_layout.tsx  Stack of the timeline tab
 ## Theme
 
 - **Files** (`shared/theme/`): `palette.ts` holds raw hues, `colors.ts` maps them to roles per color
-  scheme, `typography.ts` the fonts and text variants, `layout.ts` spacing and radii.
+  scheme, `typography.ts` the fonts and text variants, `layout.ts` spacing, radii and the minimum
+  touch target.
 - **Static or not**: these values are static, safe in a module-level `StyleSheet.create`;
   `useAppTheme()` returns the scheme-dependent part (colors).
 - **Roles only**: components use roles and typography variants, never a raw hue or font family.
 - **Sizes**: spacing and radii come from the theme; a size specific to one component is a named
   constant at the top of its file, named object + dimension (`SWATCH_SIZE`, `ROW_MIN_HEIGHT`), and
   moves to the theme when a second component needs it. No raw number in a StyleSheet.
+- **Touchables**: a rounded one is a `PressableSurface` (`shared/ui`), which keeps the ripple inside
+  its shape; how the ripple looks: [PRODUCT.md](PRODUCT.md), Touch feedback.
 - **Fonts** are embedded at build time by the `expo-font` plugin (`app.json`). Which fonts and hues,
   and why: [PRODUCT.md](PRODUCT.md).
 
@@ -183,6 +186,9 @@ Choices already debated, so they are not reopened.
   Babel macro, a config file), against `fr.json` as the single place for UI text. Nested `fr.json`
   kept for readability, flattened by a few lines of our own rather than the `flat` package (untyped,
   unmaintained since 2023).
+- **Adopted: `expo-symbols` for icons** (`SymbolView`, Material Symbols names), already a
+  dependency, over `react-native-svg` (native, a build). On Android it draws a font glyph: the font
+  (~1 MB) ships as an asset, downloaded once, and loads when an icon first mounts.
 - **Adopted: the Mesozoic epochs as constants** (`entities/epoch/model`), rather than a request: 8
   official values that don't change, copied from PBDB so they match the genera's ages.
 - **Adopted: the `(tabs)` group**, although nothing sits above the tabs yet. A screen above them (a

@@ -1,12 +1,10 @@
 import { type ReactElement } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-import { radius, spacing, useAppTheme } from '@/shared/theme';
+import { minTouchTarget, radius, spacing, useAppTheme } from '@/shared/theme';
 
+import { PressableSurface } from './pressable-surface';
 import { Text } from './text';
-
-// Material's minimum touch target, in dp.
-const MIN_TOUCH_TARGET = 48;
 
 type ButtonProps = {
   label: string;
@@ -18,23 +16,19 @@ export function Button({ label, onPress }: ButtonProps): ReactElement {
   const { colors } = useAppTheme();
 
   return (
-    <Pressable
-      accessibilityRole="button"
+    <PressableSurface
       onPress={onPress}
-      android_ripple={{ color: colors.onAccentSoft }}
-      style={[styles.button, { backgroundColor: colors.accent }]}>
+      filled
+      style={[styles.button, { backgroundColor: colors.accent }]}
+      contentStyle={styles.content}>
       <Text variant="button" style={{ color: colors.onAccent }}>
         {label}
       </Text>
-    </Pressable>
+    </PressableSurface>
   );
 }
 
 const styles = StyleSheet.create({
-  button: {
-    minHeight: MIN_TOUCH_TARGET,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.lg,
-    borderRadius: radius.full,
-  },
+  button: { borderRadius: radius.full },
+  content: { minHeight: minTouchTarget, justifyContent: 'center', paddingHorizontal: spacing.lg },
 });

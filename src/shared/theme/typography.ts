@@ -6,6 +6,7 @@ const fonts = {
 
 export const typography = {
   title: { fontFamily: fonts.display, fontSize: 28, lineHeight: 34, fontWeight: '600' },
+  heading: { fontFamily: fonts.display, fontSize: 22, lineHeight: 28, fontWeight: '600' },
   body: { fontFamily: fonts.text, fontSize: 16, lineHeight: 24, fontWeight: '400' },
   caption: { fontFamily: fonts.text, fontSize: 13, lineHeight: 18, fontWeight: '400' },
   /** Short emphasized text: row titles, key facts. */

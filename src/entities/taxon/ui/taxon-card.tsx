@@ -1,9 +1,9 @@
 import { type ReactElement, type ReactNode } from 'react';
 import { useIntl } from 'react-intl';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { radius, spacing, useAppTheme } from '@/shared/theme';
-import { Text } from '@/shared/ui';
+import { PressableSurface, Text } from '@/shared/ui';
 
 import { type Taxon } from '../model/taxon';
 
@@ -19,11 +19,10 @@ export function TaxonCard({ taxon, epoch, onPress }: TaxonCardProps): ReactEleme
   const { colors } = useAppTheme();
 
   return (
-    <Pressable
-      accessibilityRole="button"
+    <PressableSurface
       onPress={onPress}
-      android_ripple={{ color: colors.accentSoft }}
-      style={[styles.card, { backgroundColor: colors.surface }]}>
+      style={[styles.card, { backgroundColor: colors.surface }]}
+      contentStyle={styles.content}>
       <Text variant="scientificName" numberOfLines={1}>
         {taxon.name}
       </Text>
@@ -37,10 +36,12 @@ export function TaxonCard({ taxon, epoch, onPress }: TaxonCardProps): ReactEleme
         )}
       </Text>
       {epoch}
-    </Pressable>
+    </PressableSurface>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, borderRadius: radius.lg, padding: spacing.md, gap: spacing.xs },
+  card: { flex: 1, borderRadius: radius.lg },
+  // Fills the card when the other card of its row is taller, so all of it stays pressable.
+  content: { flexGrow: 1, padding: spacing.md, gap: spacing.xs },
 });
